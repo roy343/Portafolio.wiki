@@ -4,3 +4,14 @@ Cada objeto manipula los datos que se le asignen y devuelven los datos en respue
 
 **Conceptos**
 
+**Abstracción:** En la abstracción se aísla un elemento del resto de los componentes que los acompañan y solo se le va a dar los datos críticos para su funcionamiento. Se le llama abstracción ya que el objeto se vera de manera distinta dependiendo del observador y de la perspectiva que este tenga.
+
+**Encapsulación: **Consiste en ocultar los datos de un objeto para que solo determinada clase pueda verlos y solo se pueda modificar mediante los métodos específicos para el objeto.
+
+**Clase:** Es el molde donde se crean los objetos, sus atributos y sus métodos. Al programar se utilizan los objetos de la clase ya que la clase solo contiene los objetos. 
+
+**Atributo:** Un atributo es un dato de la clase y puede ser de un tipo definido por el programador, pero solo puede tener un valor al mismo tiempo. El atributo se enlaza al objeto
+
+**Método:** El método se encarga alterar y modificar a un atributo, estos son mensajes que se envían al objeto para generar alguna acción.
+
+
