@@ -1,0 +1,1 @@
+Java es un lenguaje de programación creado en 1995 por Sun MicroSystems en 1995. Java es ampliamente conocido por su potabilidad a diversos equipos y sistemas operativos. Esta potabilidad se debe a la maquina virtual de Java que actúa como un interprete por lo cual trabaja entre la maquina y el programa.
