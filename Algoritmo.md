@@ -1,8 +1,20 @@
+**Algoritmos**
 
+Un algoritmos es un conjunto de  reglas definidas, claras, ordenadas y finitas que sirven para resolver un problema determinado. En un algoritmo ya se debe de conocer que clase de respuesta va a dar. Los resultados que devuelve el algoritmo están definidos con las entradas y salidas de los pasos.
 
+**Análisis de algoritmos**
 
+Se usa para estimar cuantos recursos va a requerir un algoritmo. Es útil para evaluar si un algoritmo es útil o no para su uso dentro de una aplicación. Para esto se comparan dos algoritmos dentro de la misma aplicación para determinar cual es mas eficiente. Se  califican los problemas y algoritmos por dificultad. El análisis también es útil para predecir el desempeño del algoritmo. Al final se comprenderá mejor como implementar el algoritmo para poder mejorarlo si es necesario.
 
+El tiempo de ejecución de un algoritmo se puede ver afectado por:
 
-**Merge Sort**
+* Hardware
+* Compilador
+* Lenguaje de programación
+* Sistema Operativo
+* Desarrollador
+* Tamaño de entrada
+* Aplicaciones corriendo en la misma computadora
 
-Este algoritmo primero divide la lista en dos partes, luego mediante creatividad divide las dos mitades y sigue con las partes resultantes hasta terminar de dividir toda la lista, luego la ordena. Esto se hace debido a que ordenar listas más pequeñas es más fácil que ordenar listas muy grandes.
+Para comparar dos algoritmos se toman en cuenta el tiempo que toman en terminar su función y el espacio que ocupan en el disco.
+
