@@ -18,3 +18,15 @@ El tiempo de ejecución de un algoritmo se puede ver afectado por:
 
 Para comparar dos algoritmos se toman en cuenta el tiempo que toman en terminar su función y el espacio que ocupan en el disco.
 
+**Complejidad computacional**
+
+Clasifica problemas computacionales acorde a su dificultad
+
+**Time complexity**
+
+Clasifica la cantidad de tiempo que le toma al algoritmo terminar el proceso.
+
+**Space complexity**
+
+Representa al algoritmo en función al tamaño de la entrada.
+
