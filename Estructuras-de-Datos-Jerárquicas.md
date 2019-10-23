@@ -59,6 +59,26 @@ La raíz tiene una profundidad de 0.
 La altura de un nodo el largo del camino más largo del nodo a la hoja.
 
 
+**Arboles binarios**
+
+Son arboles en el que cada nodo tiene un máximo de 2 hijos. Los cuales se les llama hijo izquierdo e hijo derecho. Si el valor del hijo izquierdo es más pequeños que el otro y el hijo derecho es más grande o igual entonces se le llama árbol de búsqueda binario.
+
+Cuando se ocupa borrar un nodo y el nodo es una hoja simplemente se borrar el nodo. Si el nodo tiene un hijo, el padre tiene que ajustar su enlace para que su padre apunte a su hijo. En el caso de que el nodo tenga dos hijo la estrategia es sustituir los datos.
+
+**AVL**
+
+AVL significa Adelson-Velskii y Landis
+
+Es un árbol de búsqueda binaria con una condición de balanceo. Esta condición es fácil de mantener asegurándose que la profundidad del árbol es O(logN), la altura de la derecha y la izquierda solo puede diferir por uno.
+
+En AVL, la altura del árbol es el máximo nivel de un albor más uno. Un árbol nulo tiene altura cero.
+
+Cada nodo de un árbol AVL tiene un factor de balanceo.
+
+Insertar un nuevo nodo puede afectar la condición AVL. Si esto llegara a pasar entonces el árbol se debe restaurar usando una modificación, a esto se le llama rotación. Se sigue el mimo proceso que el árbol de búsqueda binaria. Un nuevo nodo se añade como hoja con un factor de balance 0. Se devuelve para recalcular el factor de balance. Solo los nodos en el camino de búsqueda pueden cambiar su valor.
+
+Los árboles pueden llegar a ser des balanceadas
+
 
 
 
