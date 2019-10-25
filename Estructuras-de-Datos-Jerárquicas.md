@@ -77,7 +77,42 @@ Cada nodo de un árbol AVL tiene un factor de balanceo.
 
 Insertar un nuevo nodo puede afectar la condición AVL. Si esto llegara a pasar entonces el árbol se debe restaurar usando una modificación, a esto se le llama rotación. Se sigue el mimo proceso que el árbol de búsqueda binaria. Un nuevo nodo se añade como hoja con un factor de balance 0. Se devuelve para recalcular el factor de balance. Solo los nodos en el camino de búsqueda pueden cambiar su valor.
 
-Los árboles pueden llegar a ser des balanceadas
+Los árboles pueden llegar a ser des balanceados.
+
+**Splay tree**
+
+Es una implementación eficiente de un árbol de búsqueda binaria que toma ventaja de la locación.
+* Si se accede un nodo, es probable que sea use frecuentemente.
+
+
+
+ Cuando un nodo se busca en un árbol, el splay tree se reorganiza para mover ese elemento a la raíz del árbol.
+
+Hay tres tipos de rotación:
+
+* Zig o rotación simple: Se mueve el nodo hasta arriba para que quede como la raíz.
+* Zig-Zag: Es el hijo derecho de un hijo izquierdo, o a la inversa.
+* Zig-Zig: El nodo es el el hijo izquierdo de un hijo izquierdo.
+* zag-zag: El nodo es el hijo derecho de un hijo derecho. Siempre genera un árbol mejor balanceado que el original.
+
+Operaciones:
+
+* Inserción: Cuando se inserta un item, se realiza un splay. El nuevo item se vuelve la raíz del árbol.
+* Buscar: El ultimo nodo en sera accesado durante la búsqueda se hace splay. Si la búsqueda es exitosa, el nodo encontrado es splayed. En caso contrario el último nodo comparado es splated.
+* FindMin and FindMax: realiza un splay despues de tener exito.
+
+* Remover: Accesa al nodo a ser borrado y lo trae a la raíz. Borra el nodo dejando dos sub árboles, derecha e izquierda,
+
+**Heap**
+
+Anteriormente aprendimos sobre colas de prioridad. Generelamente una cola de prioridad se usan en listas o arrays.
+
+Ventajas:
+
+* Es más rápido que un array
+* Es completo
+
+
 
 
 
