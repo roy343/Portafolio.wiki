@@ -105,7 +105,7 @@ Operaciones:
 
 **Heap**
 
-Anteriormente aprendimos sobre colas de prioridad. Generelamente una cola de prioridad se usan en listas o arrays.
+Anteriormente aprendimos sobre colas de prioridad. Genere-lamente una cola de prioridad se usan en listas o arrays.
 
 Ventajas:
 
@@ -114,6 +114,44 @@ Ventajas:
 
 
 
+**B-trees**
+
+Hasta el momento los arboles que hemos visto se asume que todo los datos se almacenan en la memoria principal. Cuando los datos son muy grandes se pasa una parte al disco duro. 
+
+Ahora hay encargarse con la latencia asociada al disco duro. Las estructuras de datos deben se optimizadas para reducir el tiempo
+Los B-trees tienen las siguientes propiedades:
+
+
+Un B-tree siempre este perfectamente balanceado
+
+Usualmente a los nodos se les llama paginas.
+
+El propósito de un B-tree es reducir la profundidad del árbol, reduciendo el acceso al disco
+
+Encontrar un nodo implica:
+
+* Separar el nodo en mitades en el mismo nivel
+* Mid keys van arriaba en el camino repitiendo el proceso de inserción en el nodo precedente.
+
+
+El borrado es análogo a la inserción pero un poco mas complicado. Debe asegurarse que un nodo no es muy pequeño. Hay tres casos de borrado:
+
+2. EL nodo no es una hoja
+
+Se borra el nodo y se remplaza por uno de los hijos.
+
+3. 
+
+
+Variaciones B-tree
+
+B+ tree*
+
+B* tree*
+
+**Arboles de expresión**
+
+Es una aplicación de arboles binarios. Es una secuencia de tokens, que siguen reglas especificas. Vea los tokens como un operador dentro de un lenguaje de programación. Cada hoja es un operando, la raíz  y nodos internos son operadores. Cada sub-árbol es una sub expresión cuya raíz es un operador. Se usa en compiladores para representar las expresiones del lenguaje ne la memoria.
 
 
 
