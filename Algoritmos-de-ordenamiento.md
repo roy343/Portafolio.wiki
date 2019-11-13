@@ -10,7 +10,6 @@ Código:
 
 public class SelectionSort {
     public int[] doSelectionSort(int[] arr){
-
         for (int i = 0; i < arr.length - 1; i++){
             int index = i;
             for (int j = i + 1; j < arr.length; j++)
@@ -47,6 +46,7 @@ En el bubble sort se toman dos elementos al mismo tiempo y se comparan para ver 
 * Se recorrerá la lista las veces que sea necesarias hasta que la lista este totalmente ordenada.
 
 Código:
+
 
 public class BubbleSort {
         public static void bubble_srt(int array[]) {
