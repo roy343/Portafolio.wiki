@@ -1,4 +1,10 @@
+**Búsqueda lineal**
+
+
+
 **Búsqueda binaria**
+
+
 
 **Hashing**
 
