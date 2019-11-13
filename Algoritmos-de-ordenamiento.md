@@ -9,6 +9,7 @@ El selecting sort resulta ser bastante natural de comprender ya que es una forma
 Código:
 
 public class SelectionSort {
+
      public int[] doSelectionSort(int[] arr){
 
         for (int i = 0; i < arr.length - 1; i++){
@@ -58,24 +59,40 @@ En el bubble sort se toman dos elementos al mismo tiempo y se comparan para ver 
 
 Código:
 
+public class BubbleSort {
 
-   public class BubbleSort {
         public static void bubble_srt(int array[]) {
+
             int n = array.length;
+
             int k;
+
             for (int m = 0; m < n; m++) {
+
                 for (int i = 0; i < n - 1; i++) {
+
                     k = i + 1;
+
                     if (array[i] > array[k]) {
+
                         int temp;
+
                         temp = array[i];
+
                         array[i] = array[k];
+
                         array[k] = temp;
+
                     }
+
                 }
+
                 printNumbers(array);
+
             }
+
         }
+
 
         private static void printNumbers(int[] input) {
             for (int i = 0; i < input.length; i++) {
