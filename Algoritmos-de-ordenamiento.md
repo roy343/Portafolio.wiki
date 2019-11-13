@@ -8,9 +8,8 @@ El selecting sort resulta ser bastante natural de comprender ya que es una forma
 
 Código:
 
-  public class SelectionSort {
-
-    public int[] doSelectionSort(int[] arr){
+public class SelectionSort {
+     public int[] doSelectionSort(int[] arr){
 
         for (int i = 0; i < arr.length - 1; i++){
 
