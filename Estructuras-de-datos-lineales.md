@@ -302,7 +302,51 @@ Tiene 3 métodos principales:
 
 **Código**
 
+public class QueueList<T> {
+        private Node<T> head = null;
+        private Node<T> tail = null;
 
+        public void enqueue(T item) {
+            Node newBNode = new Node(item);
+            if (isEmpty()) {
+                head = newBNode;
+            } else {
+                tail.next = newBNode;
+            }
+            tail = newBNode;
+        }
+
+        public T dequeue() {
+            if (isEmpty()) {
+                return null;
+            }
+            T item = head.getData();
+            if (tail == head) {
+                tail = null;
+            }
+            head = head.next;
+            return item;
+        }
+
+        public T peek() {
+            if (head == null) {
+                return null;
+            }
+            return head.getData();
+        }
+
+        public int size() {
+            int count = 0;
+            for (Node node = head; node != null; node = node.next) {
+                count++;
+            }
+            return count;
+        }
+
+        public boolean isEmpty() {
+            return head == null;
+        }
+}
 
 **Colas**
 
@@ -314,3 +358,37 @@ Peek: Obtiene los datos del primer elemento de la cola sin eliminarlo
 
 **Código**
 
+public class StackList<T> {
+
+    private LinkedList<T> stackList = new LinkedList();
+
+    public void push(T newElement) {
+        this.stackList.insertFirst(newElement);
+    }
+
+    public Node<T> pop() {
+        return this.stackList.deleteFirst();
+    }
+
+    public Node<T> peek() {
+        return this.stackList.getHead();
+    }
+
+    public boolean isEmpty(){
+        return this.stackList.isEmpty();
+    }
+
+    public static void main(String[] args){
+        StackList stackList = new StackList();
+        stackList.push("Dato1");
+        stackList.push("Dato2");
+        stackList.push("Dato3");
+
+        while (!stackList.isEmpty()){
+            System.out.println(stackList.pop().getData());
+        }
+
+        System.out.println("------");
+    }
+
+}
