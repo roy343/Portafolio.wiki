@@ -18,6 +18,6 @@ Cada objeto manipula los datos que se le asignen y devuelven los datos en respue
 
 **Herencia:** La herencia sucede cuando una clase obtiene métodos o atributos de una clase superior o clase padre. Esto tiene cierto grado de utilidad ya que permite la reutilizacion de código.
 
-**Polimorfismo: ** Consiste en ver y tratar a objetos distintos y separados como si fueran iguales. Esto quiere decir que una subclase o clase hija modifique los métodos que obtiene de la super clase, esto se conoce como Overriding.
+**Polimorfismo:** Consiste en ver y tratar a objetos distintos y separados como si fueran iguales. Esto quiere decir que una subclase o clase hija modifique los métodos que obtiene de la super clase, esto se conoce como Overriding.
 
 
