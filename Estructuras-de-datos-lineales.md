@@ -11,6 +11,8 @@ Entre los datos abstractos se tienen:
 
 Los arrays son estructuras de datos que tienen un tamaño fijo por lo cual son muy limitados, si se quisiera aumentar su tamaño primero seria necesario crear un array más grande y pasar los datos de array original. Los datos de una array están juntos secuencial dentro de la memoria, por lo cual si se quisiera insertar un dato en medio seria necesario mover todo el array.
 
+
+
 **Matriz**
 
 Una matriz es simplemente un array de dos dimensiones o array de arrays. Esto quiere decir que se tiene un array cuyos componentes son otros arrays.
@@ -18,6 +20,77 @@ Una matriz es simplemente un array de dos dimensiones o array de arrays. Esto qu
 **Lista enlazada**
 
 Es una estructura de datos donde cada elemento (al cual se le dice nodo) es un objeto independiente y que no tiene que estar adyacente a los demás nodos de la lista.Para enlazar los nodos, cada nodo contiene datos que referencia a otro nodo, el cual seria el siguiente nodo en la lista. El ultimo nodo siempre apunta a null, así se sabe que ya se termino de recorrer la lista. Las listas enlazadas solo se pueden recorren en una dirección.
+
+**Código**
+
+public class LinkedList {
+    private Node head;
+    private int size;
+    public LinkedList() {
+        this.head = null;
+        this.size = 0;
+    }
+    public boolean isEmpty() {
+        return this.head == null;
+    }
+
+    public int size() {
+        return this.size;
+    }
+
+    public void insertFirst(Object data) {
+        Node newBNode = new Node(data);
+        newBNode.next = this.head;
+        this.head = newBNode;
+        this.size++;
+    }
+    public Node deleteFirst() {
+        if (this.head != null) {
+            Node temp = this.head;
+            this.head = this.head.next;
+            this.size--;
+            return temp;
+        } else {
+            return null;
+        }
+    }
+    public void displayList() {
+        Node current = this.head;
+        while (current != null) {
+            System.out.println(current.getData());
+            current = current.getNext();
+        }
+    }
+    public Node find(String searchValue) {
+        Node current = this.head;
+        while (current != null) {
+            if (current.getData().equals(searchValue)) {
+                return current;
+            } else {
+                current = current.getNext();
+            }
+        }
+        return null;
+    }
+    public Node delete(String searchValue) {
+        Node current = this.head;
+        Node previous = this.head;
+
+        while (current != null) {
+            if (current.getData().equals(searchValue)) {
+                if (current == this.head) {
+                    this.head = this.head.getNext();
+                } else {
+                    previous.setNext(current.getNext());
+                }
+                return current;
+            } else {
+                previous = current;
+                current = current.getNext();
+            }
+        }
+        return null;
+    }
 
 **Lista doblemente enlazada**
 
