@@ -378,9 +378,10 @@ public final class BTree<E extends Comparable<? super E>>
 
 
     public BTree(int degree) {
+
         if (degree < 2)
             throw new IllegalArgumentException("Degree must be at least 2");
-        if (degree * 2L > Integer.MAX_VALUE)  // In other words, need maxChildren <= INT_MAX
+        if (degree * 2L > Integer.MAX_VALUE)  //
             throw new IllegalArgumentException("Degree too large");
         minKeys = degree - 1;
         maxKeys = degree * 2 - 1;
@@ -466,6 +467,7 @@ public final class BTree<E extends Comparable<? super E>>
     }
 
     public boolean remove(Object obj) {
+
         Objects.requireNonNull(obj);
         @SuppressWarnings("unchecked")
         E key = (E)obj;
@@ -485,7 +487,9 @@ public final class BTree<E extends Comparable<? super E>>
                     return false;
 
             } else {  // Internal node
-                if (index >= 0) {  // Key is stored at current node
+
+                if (index >= 0) {
+
                     BNode<E> left  = node.children[index + 0];
                     BNode<E> right = node.children[index + 1];
                     assert left != null && right != null;
