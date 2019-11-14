@@ -20,4 +20,11 @@ Un camino es un conjunto de nodos que forman un camino de Vo a Vn, los cuales pu
 
 Una lista de adyacencia es una lista enlazada donde cada elemento representa un nodo del grado. Cada nodo contiene una lista de enlaces con otros nodos.
 
+** Problema del camino más corto con un solo vértice (Algoritmo Dijkstra)**
+
+
+
+**Problema de camino más corto entre todos los vértices (Algoritmo de Floyd)**
+
+
 
