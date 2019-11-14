@@ -24,8 +24,11 @@ Es una estructura de datos donde cada elemento (al cual se le dice nodo) es un o
 **Código**
 
 public class LinkedList {
+
     private Node head;
+
     private int size;
+
     public LinkedList() {
         this.head = null;
         this.size = 0;
