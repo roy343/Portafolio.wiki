@@ -567,8 +567,9 @@ public final class BTree<E extends Comparable<? super E>>
     public SortedSet<E> tailSet(E fromElement) {
         throw new UnsupportedOperationException();
     }
+
    public void checkStructure() {
-        // Check size and root node properties
+
         if (root == null || size < 0 || size > maxKeys && root.isLeaf()
                 || size <= minKeys * 2 && (!root.isLeaf() || root.numKeys != size))
             throw new AssertionError("Invalid size or root type");
