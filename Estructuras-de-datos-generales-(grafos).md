@@ -4,8 +4,20 @@ Se componen de:
 
 * Vértices, nodos o puntos: que se encargan de representar cada una de las entidades.
 
-* Arcos, aristas o líneas: representan relaciones entre nodos.
+* Arcos o líneas: representan relaciones entre nodos.
 
-Un grafo puede ser dirigido. En este caso las aristas se encargan de apuntar desde un nodo a otro específico, y en caso que se quiera recorrer el grafo solo se puede hacer en esa específica dirección, se representa con la arista apuntando con una flecha al nodo que sigue. Si el grafo no está dirigido a puede recorrer en cualquiera de las dos direcciones, se puede representar como una arista son flechas o con la arista teniendo una flecha en cada punta.
+Un grafo puede ser dirigido. En este caso las líneas se encargan de apuntar desde un nodo a otro específico, y en caso que se quiera recorrer el grafo solo se puede hacer en esa específica dirección, se representa con la línea apuntando con una flecha al nodo que sigue. Si el grafo no está dirigido a puede recorrer en cualquiera de las dos direcciones, se puede representar como una línea sin flechas o con la línea teniendo una flecha en cada punta.
+
+Cuando las aristas tiene un valor que denota la magnitud asociada a la relación se les llama aristas con peso. Cuando el grafo tiene aristas con peso al grado se le llama grado con peso.
+
+En un grado indirecto:
+
+Indegree: es el número de colas adyacentes a v.
+
+Outdegree: es el número de cabezas adyacentes a v.
+
+Un camino es un conjunto de nodos que forman un camino de Vo a Vn, los cuales pueden ser el mismo. Un ciclo ocurre cuándo él grafo empieza y termina en el mismo nodo. Cuando el grafo no tiene ciclos se le llama DAG.
+
+Una lista de adyacencia es una lista enlazada donde cada elemento representa un nodo del grado. Cada nodo contiene una lista de enlaces con otros nodos.
 
 
