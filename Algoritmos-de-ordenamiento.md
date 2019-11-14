@@ -461,13 +461,11 @@ Código:
 
 **Radix Sort**
 
+Otros algoritmos ven key de cada elemento como una unidad atómica. Radix sort deshace la key en dígitos y acomoda los datos de acuerdo con el valor de los datos.
+Analiza cada unidad del elemento del nodo.
 
 
 Codigo:
-
-import java.io.*;
-
-import java.util.*;
 
 public class RadixSort {
 
