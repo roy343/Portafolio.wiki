@@ -65,6 +65,96 @@ Son arboles en el que cada nodo tiene un máximo de 2 hijos. Los cuales se les l
 
 Cuando se ocupa borrar un nodo y el nodo es una hoja simplemente se borrar el nodo. Si el nodo tiene un hijo, el padre tiene que ajustar su enlace para que su padre apunte a su hijo. En el caso de que el nodo tenga dos hijo la estrategia es sustituir los datos.
 
+**Código**
+
+public class BinaryTree<T extends Comparable<? super T>> {
+
+    private BinaryNode<T> root;
+
+    public BinaryTree() {
+        this.root = null;
+    }
+
+    public boolean isEmpty() {
+        return this.root == null;
+    }
+
+    public boolean contains(T element) {
+        return this.contains(element, this.root);
+    }
+
+    private boolean contains(T element, BinaryNode<T> BNode) {
+        if (BNode == null) {
+            return false;
+        } else {
+            int compareResult = element.compareTo(BNode.element);
+
+            if (compareResult < 0)
+                return contains(element, BNode.left);
+            else if (compareResult > 0)
+                return contains(element, BNode.right);
+            else
+                return true;
+        }
+    }
+
+    private BinaryNode<T> findMin(BinaryNode<T> BNode) {
+        if (BNode == null)
+            return null;
+        else if (BNode.left == null)
+            return BNode;
+        else
+            return findMin(BNode.left);
+    }
+    private BinaryNode<T> findMax(BinaryNode<T> BNode) {
+        if (BNode!= null)
+            while (BNode.right != null) {
+                BNode = BNode.right;
+            }
+        return BNode;
+    }
+
+    public void insert(T element) {
+        this.root = this.insert(element, this.root);
+    }
+
+    public BinaryNode<T> insert(T element, BinaryNode<T> current) {
+        if (current == null)
+            return new BinaryNode<T>(element, null, null);
+
+        int compareResult = element.compareTo(current.element);
+
+        if (compareResult < 0)
+            current.left = this.insert(element, current.left);
+        else if (compareResult > 0)
+            current.right = this.insert(element, current.right);
+
+        return current;
+    }
+
+    public void remove(T element) {
+        this.root = this.remove(element, this.root);
+    }
+
+    public BinaryNode<T> remove(T element, BinaryNode<T> BNode) {
+        if (BNode == null)
+            return BNode;
+
+        int compareResult = element.compareTo(BNode.element);
+
+        if (compareResult < 0)
+            BNode.left= remove(element, BNode.left);
+        else if (compareResult > 0)
+            BNode.right = remove(element, BNode.right);
+        else if (BNode.left != null && BNode.right != null){
+            BNode.element = findMin(BNode.right).element;
+            BNode.right = remove(BNode.element, BNode.right);
+        } else {
+            BNode = BNode.left != null ? BNode.left : BNode.right;
+        }
+        return BNode;
+    }
+
 **AVL**
 
 AVL significa Adelson-Velskii y Landis
@@ -79,12 +169,130 @@ Insertar un nuevo nodo puede afectar la condición AVL. Si esto llegara a pasar 
 
 Los árboles pueden llegar a ser des balanceados.
 
+**Código**
+
+public class AVLTree {
+
+    AVLNode root = null;
+
+    public int height(AVLNode node) {
+        if (node == null)
+            return 0;
+
+        return node.getHeight();
+    }
+
+    public int max(int a, int b) {
+        return (a > b) ? a : b;
+    }
+
+    public AVLNode rightRotate(AVLNode y) {
+        AVLNode x = y.getLeft();
+        AVLNode T2 = x.getRight();
+
+        x.setRight(y);
+        y.setLeft(T2);
+
+
+        y.setHeight(max(height(y.getLeft()), height(y.getRight())) + 1);
+        x.setHeight(max(height(x.getLeft()), height(x.getRight())) + 1);
+
+        // Return new root
+        return x;
+    }
+
+
+    public AVLNode leftRotate(AVLNode x) {
+        AVLNode y = x.getRight();
+        AVLNode T2 = y.getLeft();
+        // Perform rotation
+        y.setLeft(x);
+        x.setRight(T2);
+
+
+        x.setHeight(max(height(x.getLeft()), height(x.getRight())) + 1);
+        y.setHeight(max(height(y.getLeft()), height(y.getRight())) + 1);
+
+
+        return y;
+    }
+
+    public int getBalance(AVLNode node) {
+        if (node == null)
+            return 0;
+
+        return height(node.getLeft()) - height(node.getRight());
+    }
+
+    public AVLNode insert(AVLNode node, int key) {
+
+        /* 1. Perform the normal BST insertion */
+        if (node == null)
+            return (new AVLNode(key));
+
+        if (key < node.getKey())
+            node.setLeft(insert(node.getLeft(), key));
+        else if (key > node.getKey())
+            node.setRight(insert(node.getRight(), key));
+        else // Duplicate keys not allowed
+            return node;
+
+
+        node.setHeight(1 + max(height(node.getLeft()), height(node.getRight())));
+
+        int balance = getBalance(node);
+
+
+        if (balance > 1 && key < node.getLeft().getKey())
+            return rightRotate(node);
+
+
+        if (balance < -1 && key > node.getRight().getKey())
+            return leftRotate(node);
+
+
+        if (balance > 1 && key > node.getLeft().getKey()) {
+            node.setLeft(leftRotate(node.getLeft()));
+            return rightRotate(node);
+        }
+
+
+        if (balance < -1 && key < node.getRight().getKey()) {
+            node.setRight(rightRotate(node.getRight()));
+            return leftRotate(node);
+        }
+
+        /* return the (unchanged) BNode pointer */
+        return node;
+    }
+
+
+    void preOrder(AVLNode node) {
+        if (node != null) {
+            System.out.print(node.getKey() + " ");
+            preOrder(node.getLeft());
+            preOrder(node.getRight());
+        }
+    }
+
+    public static void main(String[] args) {
+        AVLTree tree = new AVLTree();
+
+ 
+        tree.root = tree.insert(tree.root, 5);
+        tree.root = tree.insert(tree.root, 3);
+        tree.root = tree.insert(tree.root, 4);
+
+
+        System.out.println("Preorder traversal" + " of constructed tree is : ");
+        tree.preOrder(tree.root);
+    }
+}
+
 **Splay tree**
 
 Es una implementación eficiente de un árbol de búsqueda binaria que toma ventaja de la locación.
 * Si se accede un nodo, es probable que sea use frecuentemente.
-
-
 
  Cuando un nodo se busca en un árbol, el splay tree se reorganiza para mover ese elemento a la raíz del árbol.
 
@@ -136,6 +344,10 @@ Encontrar un nodo implica:
 
 El borrado es análogo a la inserción pero un poco mas complicado. Debe asegurarse que un nodo no es muy pequeño. Hay tres casos de borrado:
 
+1. El nodo es una hoja
+
+Se borra el nodo del nodo raíz.
+
 2. EL nodo no es una hoja
 
 Se borra el nodo y se remplaza por uno de los hijos.
@@ -149,9 +361,285 @@ B+ tree*
 
 B* tree*
 
+**Código**
+
+public final class BTree<E extends Comparable<? super E>>
+        extends AbstractSet<E> implements SortedSet<E> {
+
+
+
+    private BNode<E> root;  // Not null
+    private int size;  // Non-negative
+
+    private final int minKeys;  // At least 1, equal to degree-1
+    private final int maxKeys;  // At least 3, odd number, equal to minKeys*2+1
+
+
+
+
+    public BTree(int degree) {
+        if (degree < 2)
+            throw new IllegalArgumentException("Degree must be at least 2");
+        if (degree * 2L > Integer.MAX_VALUE)  // In other words, need maxChildren <= INT_MAX
+            throw new IllegalArgumentException("Degree too large");
+        minKeys = degree - 1;
+        maxKeys = degree * 2 - 1;
+        clear();
+    }
+
+
+    public BTree(int degree, Collection<E> coll) {
+        this(degree);
+        addAll(coll);
+    }
+
+
+    public int size() {
+        return size;
+    }
+
+    public void clear() {
+        root = new BNode<>(maxKeys, true);
+        size = 0;
+    }
+
+    public boolean contains(Object obj) {
+        Objects.requireNonNull(obj);
+        @SuppressWarnings("unchecked")
+        E key = (E)obj;
+
+
+        BNode<E> node = root;
+        while (true) {
+            int index = node.search(key);
+            if (index >= 0)
+                return true;
+            else if (node.isLeaf())
+                return false;
+            else  // Internal node
+                node = node.children[~index];
+        }
+    }
+
+    public boolean add(E obj) {
+        Objects.requireNonNull(obj);
+
+        if (root.numKeys == maxKeys) {
+            BNode<E> child = root;
+            root = new BNode<>(maxKeys, false);  
+            root.children[0] = child;
+            root.splitChild(0);
+        }
+
+
+        BNode<E> node = root;
+        while (true) {
+            // Search for index in current node
+            assert node.numKeys < maxKeys;
+            assert node == root || node.numKeys >= minKeys;
+            int index = node.search(obj);
+            if (index >= 0)
+                return false; 
+            index = ~index;
+            assert index >= 0;
+
+            if (node.isLeaf()) { 
+                if (size == Integer.MAX_VALUE)
+                    throw new IllegalStateException("Maximum size reached");
+                node.insertKeyAndChild(index, obj, -1, null);
+                size++;
+                return true;
+
+            } else {
+                BNode<E> child = node.children[index];
+                if (child.numKeys == maxKeys) { 
+                    node.splitChild(index);
+                    int cmp = obj.compareTo(node.keys[index]);
+                    if (cmp == 0)
+                        return false; 
+                    else if (cmp > 0)
+                        child = node.children[index + 1];
+                }
+                node = child;
+            }
+        }
+    }
+
+    public boolean remove(Object obj) {
+        Objects.requireNonNull(obj);
+        @SuppressWarnings("unchecked")
+        E key = (E)obj;
+
+        int index = root.search(key);
+        BNode<E> node = root;
+        while (true) {
+            assert node.numKeys <= maxKeys;
+            assert node == root || node.numKeys > minKeys;
+            if (node.isLeaf()) {
+                if (index >= 0) {  // Simple removal from leaf
+                    node.removeKeyAndChild(index, -1);
+                    assert size > 0;
+                    size--;
+                    return true;
+                } else
+                    return false;
+
+            } else {  // Internal node
+                if (index >= 0) {  // Key is stored at current node
+                    BNode<E> left  = node.children[index + 0];
+                    BNode<E> right = node.children[index + 1];
+                    assert left != null && right != null;
+                    if (left.numKeys > minKeys) { 
+                        node.keys[index] = left.removeMax();
+                        assert size > 0;
+                        size--;
+                        return true;
+                    } else if (right.numKeys > minKeys) { 
+                        node.keys[index] = right.removeMin();
+                        assert size > 0;
+                        size--;
+                        return true;
+                    } else {  // Merge key and right node into left node, then recurse
+                        node.mergeChildren(index);
+                        if (node == root && root.numKeys == 0) {
+                            root = root.children[0]; 
+                            assert root != null;
+                        }
+                        node = left;
+                        index = minKeys;  
+                    }
+
+                } else {  
+                    BNode<E> child = node.ensureChildRemove(~index);
+                    if (node == root && root.numKeys == 0) {
+                        root = root.children[0];  // Decrement tree height
+                        assert root != null;
+                    }
+                    node = child;
+                    index = node.search(key);
+                }
+            }
+        }
+    }
+
+    public E first() {
+        if (size == 0)
+            throw new NoSuchElementException();
+        BNode<E> node = root;
+        while (!node.isLeaf())
+            node = node.children[0];
+        return node.keys[0];
+    }
+
+    public E last() {
+        if (size == 0)
+            throw new NoSuchElementException();
+        BNode<E> node = root;
+        while (!node.isLeaf())
+            node = node.children[node.numKeys];
+        return node.keys[node.numKeys - 1];
+    }
+
+    public Iterator<E> iterator() {
+        return new Iter();
+    }
+
+    public Comparator<? super E> comparator() {
+        return new Comparator<E>() {  // Natural ordering
+            public int compare(E x, E y) {
+                return x.compareTo(y);
+            }
+        };
+    }
+
+    public SortedSet<E> subSet(E fromElement, E toElement) {
+        throw new UnsupportedOperationException();
+    }
+
+    public SortedSet<E> headSet(E toElement) {
+        throw new UnsupportedOperationException();
+    }
+
+    public SortedSet<E> tailSet(E fromElement) {
+        throw new UnsupportedOperationException();
+    }
+   public void checkStructure() {
+        // Check size and root node properties
+        if (root == null || size < 0 || size > maxKeys && root.isLeaf()
+                || size <= minKeys * 2 && (!root.isLeaf() || root.numKeys != size))
+            throw new AssertionError("Invalid size or root type");
+
+
+        int height = 0;
+        for (BNode<E> node = root; !node.isLeaf(); node = node.children[0])
+            height++;
+
+
+        if (root.checkStructure(true, height, null, null) != size)
+            throw new AssertionError("Size mismatch");
+    }
+
+    private final class Iter implements Iterator<E> {
+
+        private Stack<BNode<E>> nodeStack;
+        private Stack<Integer> indexStack;
+
+        public Iter() {
+            nodeStack  = new Stack<>();
+            indexStack = new Stack<>();
+            if (root.numKeys > 0)
+                pushLeftPath(root);
+        }
+
+
+
+        public boolean hasNext() {
+            return !nodeStack.isEmpty();
+        }
+
+
+        public E next() {
+            if (!hasNext())
+                throw new NoSuchElementException();
+
+            BNode<E> node = nodeStack.peek();
+            int index = indexStack.pop();
+            E result = node.keys[index];
+            index++;
+            if (index < node.numKeys)
+                indexStack.push(index);
+            else
+                nodeStack.pop();
+            if (!node.isLeaf())
+                pushLeftPath(node.children[index]);
+            return result;
+        }
+
+
+        public void remove() {
+            throw new UnsupportedOperationException();
+        }
+
+        private void pushLeftPath(BNode<E> node) {
+            while (true) {
+                nodeStack.push(node);
+                indexStack.push(0);
+                if (node.isLeaf())
+                    break;
+                node = node.children[0];
+            }
+        }
+
+    }
+
+}
+
+
 **Arboles de expresión**
 
 Es una aplicación de arboles binarios. Es una secuencia de tokens, que siguen reglas especificas. Vea los tokens como un operador dentro de un lenguaje de programación. Cada hoja es un operando, la raíz  y nodos internos son operadores. Cada sub-árbol es una sub expresión cuya raíz es un operador. Se usa en compiladores para representar las expresiones del lenguaje ne la memoria.
 
+**Arboles n-Arios**
 
+Un árbol n-ario es un árbol no tiene más de n hijos. Es decir puede tener más de 2 hijos. Un árbol binario es un árbol n-ario con n=2.
 
